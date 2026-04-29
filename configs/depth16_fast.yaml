@@ -1,0 +1,33 @@
+seed: 42
+device: auto
+data_root: ./data
+dataset_variant: imagenette2-160
+download: true
+num_classes: 10
+image_size: 160
+max_train_samples: 12000
+max_val_samples: 2000
+batch_size: 48
+num_workers: 4
+prefetch_factor: 2
+persistent_workers: true
+pin_memory: true
+epochs: 12
+lr: 0.0003
+weight_decay: 0.05
+warmup_epochs: 1
+label_smoothing: 0.1
+amp: true
+grad_accum: 1
+grad_clip: 1.0
+print_freq: 50
+save_dir: ./checkpoints
+run_name: vit_imagenette10_depth16_fast
+model:
+  patch_size: 16
+  embed_dim: 384
+  depth: 16
+  num_heads: 6
+  mlp_ratio: 4.0
+  dropout: 0.0
+  attention_dropout: 0.0
